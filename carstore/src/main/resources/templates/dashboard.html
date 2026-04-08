@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+</head>
+<body>
+<h1>Gerenciamento de Carros</h1>
+
+<h3>Cadastrar ou Atualizar Carro</h3>
+<form th:action="@{/dashboard/save}" method="post">
+    <input type="hidden" id="carId" name="id">
+
+    <label>Marca:</label>
+    <input type="text" id="carBrand" name="brand" required>
+
+    <label>Modelo:</label>
+    <input type="text" id="carModel" name="model" required>
+
+    <button type="submit">Salvar</button>
+    <button type="button" onclick="limparFormulario()">Novo</button>
+</form>
+
+<hr>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Marca</th>
+        <th>Modelo</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="car : ${cars}">
+        <td th:text="${car.id}"></td>
+        <td th:text="${car.brand}"></td>
+        <td th:text="${car.model}"></td>
+        <td>
+            <button th:onclick="preencherFormulario([[${car.id}]], [[${car.brand}]], [[${car.model}]])">Editar</button>
+
+            <a th:href="@{/dashboard/delete/{id}(id=${car.id})}"
+               onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<br>
+<a href="/index">Voltar para Home</a>
+
+<script>
+    function preencherFormulario(id, brand, model) {
+        document.getElementById('carId').value = id;
+        document.getElementById('carBrand').value = brand;
+        document.getElementById('carModel').value = model;
+    }
+
+    function limparFormulario() {
+        document.getElementById('carId').value = '';
+        document.getElementById('carBrand').value = '';
+        document.getElementById('carModel').value = '';
+    }
+</script>
+</body>
+</html>
